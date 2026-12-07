@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0e17" media="(prefers-color-scheme: dark)">
+  <title>Goal Realizer · Turn wishes into real goals</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS
+       ===================================================================== */
+    :root {
+      --bg: #f7f8fa;
+      --bg-grad-1: rgba(99, 102, 241, 0.05);
+      --bg-grad-2: rgba(16, 185, 129, 0.04);
+      --card: #ffffff;
+      --surface: #f4f6f9;
+      --surface-2: #eef1f5;
+      --border: #e8ecf1;
+      --border-strong: #d9dfe7;
+
+      --text: #0b1220;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --muted-2: #94a3b8;
+
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-glow: rgba(37, 99, 235, 0.22);
+
+      --before: #94a3b8;
+      --before-soft: rgba(148, 163, 184, 0.10);
+      --after: #059669;
+      --after-soft: rgba(5, 150, 105, 0.10);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.10);
+      --violet: #7c3aed;
+      --violet-soft: rgba(124, 58, 237, 0.10);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.10);
+
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06), 0 2px 4px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.10), 0 4px 12px rgba(15, 23, 42, 0.05);
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-7: 28px;
+      --space-8: 32px;
+      --space-10: 40px;
+
+      --container-pad: clamp(16px, 4vw, 28px);
+      --content-max: 960px;
+      --tap: 44px;
+
+      --fs-2xs: clamp(0.62rem, 1.4vw, 0.68rem);
+      --fs-xs: clamp(0.7rem, 1.6vw, 0.76rem);
+      --fs-sm: clamp(0.8rem, 2vw, 0.875rem);
+      --fs-base: clamp(0.9rem, 2.2vw, 1rem);
+      --fs-md: clamp(0.95rem, 2.4vw, 1.05rem);
+      --fs-lg: clamp(1.05rem, 2.8vw, 1.15rem);
+      --fs-xl: clamp(1.15rem, 3.2vw, 1.35rem);
+      --fs-2xl: clamp(1.55rem, 4.5vw, 2.35rem);
+      --fs-3xl: clamp(1.9rem, 5.5vw, 3rem);
+    }
+    body[data-theme="dark"] {
+      --bg: #0a0e17;
+      --bg-grad-1: rgba(99, 102, 241, 0.08);
+      --bg-grad-2: rgba(16, 185, 129, 0.06);
+      --card: #111827;
+      --surface: #1a2233;
+      --surface-2: #232c3f;
+      --border: #1f2937;
+      --border-strong: #2d3a4d;
+
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --muted-2: #64748b;
+
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-glow: rgba(59, 130, 246, 0.32);
+
+      --before: #64748b;
+      --before-soft: rgba(100, 116, 139, 0.14);
+      --after: #10b981;
+      --after-soft: rgba(16, 185, 129, 0.16);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =====================================================================
+       RESET
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    img, svg { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--accent-glow); color: var(--text); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+    @media (min-width: 1024px) {
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 5px; border: 2px solid var(--bg); }
+      ::-webkit-scrollbar-thumb:hover { background: var(--muted-2); }
+    }
+
+    /* =====================================================================
+       BASE
+       ===================================================================== */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      font-feature-settings: 'cv11', 'ss01', 'ss03';
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        var(--container-pad)
+        max(64px, calc(48px + env(safe-area-inset-bottom)));
+      line-height: 1.55;
+      transition: background-color .3s ease, color .3s ease;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: -280px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 700px;
+      background:
+        radial-gradient(ellipse at center, var(--bg-grad-1) 0%, transparent 55%),
+        radial-gradient(ellipse at 30% 40%, var(--bg-grad-2) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .app { width: 100%; max-width: var(--content-max); position: relative; z-index: 1; }
+
+    /* =====================================================================
+       TOP BAR
+       ===================================================================== */
+    .topbar { display: flex; justify-content: flex-end; gap: var(--space-2); margin-bottom: var(--space-4); }
+    .icon-btn {
+      width: var(--tap); height: var(--tap);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: grid; place-items: center;
+      transition: all .25s ease;
+      box-shadow: var(--shadow-xs);
+    }
+    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .icon-btn:active { transform: scale(.94); }
+
+    /* =====================================================================
+       HERO
+       ===================================================================== */
+    .hero { text-align: center; margin-bottom: clamp(28px, 5vw, 44px); padding-top: var(--space-2); }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: var(--fs-xs); font-weight: 600; color: var(--text-secondary);
+      margin-bottom: var(--space-4); box-shadow: var(--shadow-xs);
+    }
+    .hero-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--after);
+      box-shadow: 0 0 0 3px var(--after-soft);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 3px var(--after-soft); }
+      50%      { box-shadow: 0 0 0 7px transparent; }
+    }
+    .hero h1 {
+      font-size: var(--fs-3xl);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      margin-bottom: var(--space-3);
+      text-wrap: balance;
+      background: linear-gradient(180deg, var(--text) 30%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--after));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted); font-size: var(--fs-sm);
+      max-width: 560px; margin: 0 auto; line-height: 1.65;
+    }
+
+    /* =====================================================================
+       INPUT CARD
+       ===================================================================== */
+    .input-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow);
+      padding: clamp(20px, 4vw, 28px); margin-bottom: var(--space-6);
+      position: relative; overflow: hidden;
+    }
+    .input-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--before), var(--accent), var(--after));
+    }
+    .input-label {
+      font-size: var(--fs-xs); text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted);
+      font-weight: 700; margin-bottom: var(--space-3); display: block;
+    }
+    .input-row { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+    .input-row input[type="text"] {
+      flex: 1 1 260px; min-width: 0;
+      padding: 16px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-size: var(--fs-base); font-weight: 500;
+      outline: none; transition: all .25s;
+      background: var(--bg); color: var(--text);
+      min-height: 56px;
+    }
+    .input-row input[type="text"]::placeholder { color: var(--muted-2); opacity: 1; font-weight: 400; }
+    .input-row input[type="text"]:focus {
+      border-color: var(--accent);
+      background: var(--card);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .input-row button.primary {
+      padding: 16px 30px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      color: #fff; border: none; border-radius: var(--radius);
+      font-size: var(--fs-base); font-weight: 700;
+      cursor: pointer; transition: all .25s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: var(--space-2); white-space: nowrap; min-height: 56px;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.24);
+    }
+    .input-row button.primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.32);
+    }
+    .input-row button.primary:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+    .input-row button.primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    @media (max-width: 560px) {
+      .input-row { flex-direction: column; }
+      .input-row button.primary { width: 100%; }
+    }
+
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff; border-radius: 50%;
+      animation: spin 0.7s linear infinite; flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .status {
+      margin-top: var(--space-3); font-size: var(--fs-sm);
+      min-height: 1.5em; display: flex; align-items: center;
+      gap: var(--space-2); line-height: 1.45; font-weight: 500;
+    }
+    .status:empty { display: none; }
+    .status.error   { color: var(--danger); }
+    .status.success { color: var(--after); }
+    .status.loading { color: var(--muted); }
+
+    .chips {
+      display: flex; gap: var(--space-2);
+      margin-top: var(--space-4); flex-wrap: wrap;
+    }
+    @media (max-width: 767px) {
+      .chips {
+        flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        margin-left: calc(-1 * var(--container-pad));
+        margin-right: calc(-1 * var(--container-pad));
+        padding-left: var(--container-pad);
+        padding-right: var(--container-pad);
+        padding-bottom: 4px;
+      }
+      .chips::-webkit-scrollbar { display: none; }
+    }
+    .chip {
+      padding: 9px 15px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg);
+      color: var(--text-secondary); font-size: var(--fs-xs); font-weight: 600;
+      cursor: pointer; transition: all .2s; font-family: inherit;
+      flex-shrink: 0; white-space: nowrap; min-height: 34px;
+      display: inline-flex; align-items: center;
+    }
+    .chip:hover {
+      border-color: var(--accent); color: var(--accent);
+      background: var(--accent-soft); transform: translateY(-1px);
+    }
+    .chip:active { transform: translateY(0); }
+
+    .settings {
+      margin-top: var(--space-5); border-top: 1px solid var(--border); padding-top: var(--space-4);
+    }
+    .settings summary {
+      cursor: pointer; font-size: var(--fs-xs); color: var(--muted);
+      font-weight: 600; user-select: none; list-style: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 0; min-height: 32px; transition: color .2s;
+    }
+    .settings summary::-webkit-details-marker { display: none; }
+    .settings summary::before { content: '▸'; transition: transform .2s; display: inline-block; }
+    .settings[open] summary::before { transform: rotate(90deg); }
+    .settings summary:hover { color: var(--accent); }
+    .settings-body {
+      display: flex; gap: var(--space-2); flex-wrap: wrap;
+      margin-top: var(--space-3); align-items: center;
+    }
+    .settings-body input {
+      flex: 1 1 220px; min-width: 0; padding: 10px 14px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--bg); color: var(--text);
+      font-size: var(--fs-sm); outline: none; min-height: 40px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .settings-body input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .settings-body button {
+      padding: 10px 16px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--text); font-size: var(--fs-sm); font-weight: 600;
+      cursor: pointer; transition: all .2s; min-height: 40px;
+    }
+    .settings-body button:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .settings-hint { width: 100%; font-size: var(--fs-2xs); color: var(--muted-2); line-height: 1.5; margin-top: 4px; }
+
+    /* =====================================================================
+       EMPTY / LOADING / ERROR
+       ===================================================================== */
+    .empty-state {
+      text-align: center; padding: clamp(48px, 9vw, 80px) var(--space-4);
+      color: var(--muted); background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+    }
+    .empty-state .icon { font-size: clamp(3rem, 9vw, 4rem); margin-bottom: var(--space-4); opacity: 0.8; line-height: 1; }
+    .empty-state p { font-size: var(--fs-sm); line-height: 1.65; max-width: 400px; margin: 0 auto; color: var(--text-secondary); }
+
+    .skeleton {
+      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+      background-size: 200% 100%; animation: shimmer 1.6s infinite;
+      border-radius: var(--radius-lg);
+    }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    .skeleton-card { height: 180px; margin-bottom: var(--space-4); }
+    .skeleton-card:last-child { margin-bottom: 0; }
+
+    .error-panel {
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      border: 1px solid #fecaca; border-radius: var(--radius-lg);
+      padding: var(--space-6); color: #991b1b; box-shadow: var(--shadow-xs);
+    }
+    body[data-theme="dark"] .error-panel {
+      background: linear-gradient(135deg, #2a1216 0%, #3d1a1f 100%);
+      border-color: #7f1d1d; color: #fca5a5;
+    }
+    .error-panel h4 { margin-bottom: var(--space-2); font-size: var(--fs-md); font-weight: 700; }
+    .error-panel p { font-size: var(--fs-sm); line-height: 1.6; margin-bottom: var(--space-3); }
+    .error-panel details { margin-top: var(--space-3); }
+    .error-panel summary { cursor: pointer; font-size: var(--fs-sm); color: inherit; font-weight: 700; padding: 4px 0; }
+    .error-panel pre {
+      margin-top: var(--space-2); background: #0f172a; color: #e2e8f0;
+      padding: var(--space-3); border-radius: var(--radius-sm);
+      font-size: var(--fs-2xs); line-height: 1.6; overflow: auto;
+      max-height: 240px; white-space: pre-wrap; word-break: break-word;
+      font-family: 'SF Mono', Menlo, monospace;
+    }
+
+    /* =====================================================================
+       TRANSFORMATION CARD (the hero of the tool)
+       ===================================================================== */
+    .transformation {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: var(--space-4);
+      align-items: stretch;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(18px, 3.5vw, 26px);
+      box-shadow: var(--shadow);
+      margin-bottom: var(--space-4);
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn .4s ease backwards;
+    }
+    @media (max-width: 640px) {
+      .transformation { grid-template-columns: 1fr; gap: var(--space-3); }
+    }
+    .tc-side {
+      display: flex; flex-direction: column; gap: var(--space-2);
+      padding: var(--space-4); border-radius: var(--radius);
+      min-width: 0; position: relative;
+    }
+    .tc-side.before {
+      background: var(--before-soft);
+      border: 1px dashed var(--border-strong);
+    }
+    .tc-side.after {
+      background: var(--after-soft);
+      border: 1px solid var(--after);
+    }
+    .tc-label {
+      font-size: var(--fs-2xs); text-transform: uppercase;
+      letter-spacing: 0.09em; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .tc-side.before .tc-label { color: var(--before); }
+    .tc-side.after  .tc-label { color: var(--after); }
+    .tc-text {
+      font-size: var(--fs-md); line-height: 1.5; font-weight: 600;
+      word-break: break-word;
+    }
+    .tc-side.before .tc-text {
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-style: italic;
+    }
+    .tc-side.after .tc-text {
+      color: var(--text);
+      font-weight: 700;
+      font-size: var(--fs-lg);
+    }
+    .tc-arrow {
+      display: grid; place-items: center;
+      width: 44px; height: 44px;
+      align-self: center;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 1.2rem; font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      animation: arrowPop .5s ease backwards .2s;
+    }
+    @media (max-width: 640px) {
+      .tc-arrow {
+        width: 36px; height: 36px;
+        transform: rotate(90deg);
+      }
+    }
+    @keyframes arrowPop {
+      from { transform: scale(.6); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    @media (max-width: 640px) {
+      @keyframes arrowPop {
+        from { transform: scale(.6) rotate(90deg); opacity: 0; }
+        to   { transform: scale(1) rotate(90deg); opacity: 1; }
+      }
+    }
+
+    /* =====================================================================
+       GOAL HERO CARD
+       ===================================================================== */
+    .goal-hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--after);
+      border-radius: var(--radius-lg);
+      padding: clamp(20px, 4vw, 28px);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: var(--space-4);
+      animation: fadeIn .5s ease backwards .1s;
+    }
+    .gh-label {
+      font-size: var(--fs-xs); text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--after);
+      font-weight: 800; margin-bottom: var(--space-2);
+    }
+    .gh-statement {
+      font-size: var(--fs-2xl);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: var(--space-3);
+      text-wrap: balance;
+    }
+    .gh-note {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+    }
+    @media (max-width: 620px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+    .metric-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      transition: all .25s;
+    }
+    .metric-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-xs); }
+    .metric-icon {
+      font-size: 1.2rem; margin-bottom: var(--space-2);
+      width: 34px; height: 34px;
+      display: grid; place-items: center;
+      background: var(--accent-soft); border-radius: 10px;
+    }
+    .metric-card:nth-child(2) .metric-icon { background: var(--warn-soft); }
+    .metric-card:nth-child(3) .metric-icon { background: var(--violet-soft); }
+    .metric-label {
+      font-size: var(--fs-2xs); text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted);
+      font-weight: 700; margin-bottom: 4px;
+    }
+    .metric-value {
+      font-size: var(--fs-md); font-weight: 700;
+      color: var(--text); line-height: 1.35;
+      word-break: break-word;
+    }
+    .metric-value .score-num {
+      font-size: var(--fs-xl); font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-value .score-label {
+      font-size: var(--fs-xs); color: var(--muted);
+      font-weight: 600; margin-left: 2px;
+    }
+
+    /* =====================================================================
+       SECTIONS
+       ===================================================================== */
+    .section { margin-bottom: var(--space-4); }
+    .section:last-child { margin-bottom: 0; }
+    .section-title {
+      display: flex; align-items: center; gap: var(--space-2);
+      font-size: var(--fs-xs); text-transform: uppercase;
+      letter-spacing: 0.09em; color: var(--muted);
+      font-weight: 700; margin-bottom: var(--space-3); padding-left: 2px;
+    }
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-xs);
+      transition: all .25s;
+    }
+    .panel-card:hover { box-shadow: var(--shadow-sm); }
+
+    /* Done test */
+    .done-test {
+      background: linear-gradient(135deg, var(--after-soft), transparent 70%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--after);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-xs);
+      display: flex; align-items: flex-start; gap: var(--space-4);
+    }
+    .done-test .dt-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--card); color: var(--after);
+      font-size: 20px; font-weight: 800;
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+    }
+    .done-test .dt-text {
+      font-size: var(--fs-md); font-weight: 600;
+      line-height: 1.5; color: var(--text);
+      word-break: break-word; flex: 1;
+    }
+
+    /* First action */
+    .first-action {
+      background: linear-gradient(135deg, var(--accent-soft), transparent 70%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-xs);
+      display: flex; align-items: flex-start; gap: var(--space-4);
+    }
+    .first-action .fa-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--card); color: var(--accent);
+      font-size: 20px; display: grid; place-items: center;
+      flex-shrink: 0; box-shadow: var(--shadow-xs);
+    }
+    .first-action .fa-body { flex: 1; min-width: 0; }
+    .first-action .fa-time {
+      font-size: var(--fs-2xs); text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent);
+      font-weight: 800; margin-bottom: 4px;
+    }
+    .first-action .fa-text {
+      font-size: var(--fs-md); font-weight: 700;
+      line-height: 1.45; color: var(--text);
+      word-break: break-word;
+    }
+
+    /* Achievability */
+    .achievability-list {
+      display: flex; flex-direction: column; gap: var(--space-3);
+    }
+    .ach-item {
+      display: flex; align-items: flex-start; gap: var(--space-3);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: var(--space-4);
+      transition: all .2s;
+      box-shadow: var(--shadow-xs);
+    }
+    .ach-item:hover { border-color: var(--border-strong); }
+    .ach-num {
+      width: 26px; height: 26px; border-radius: 8px;
+      background: var(--after-soft); color: var(--after);
+      font-size: var(--fs-xs); font-weight: 800;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .ach-text {
+      font-size: var(--fs-sm); line-height: 1.6;
+      color: var(--text-secondary);
+      flex: 1; word-break: break-word;
+    }
+
+    /* Risk card */
+    .risk-card {
+      background: linear-gradient(135deg, var(--warn-soft), transparent 70%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--warn);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-xs);
+    }
+    .risk-card .rk-head {
+      display: flex; align-items: flex-start; gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+    .risk-card .rk-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--card); color: var(--warn);
+      font-size: 20px; display: grid; place-items: center;
+      flex-shrink: 0; box-shadow: var(--shadow-xs);
+    }
+    .risk-card .rk-title {
+      font-size: var(--fs-2xs); text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--warn);
+      font-weight: 800; margin-bottom: 4px;
+    }
+    .risk-card .rk-text {
+      font-size: var(--fs-md); font-weight: 700;
+      line-height: 1.45; color: var(--text);
+      word-break: break-word;
+    }
+    .risk-card .rk-mitigation {
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border);
+      font-size: var(--fs-sm);
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .risk-card .rk-mitigation strong {
+      color: var(--warn); font-weight: 800;
+      text-transform: uppercase; font-size: var(--fs-2xs);
+      letter-spacing: 0.05em; margin-right: 6px;
+    }
+
+    /* Quality breakdown */
+    .quality-bars {
+      display: flex; flex-direction: column; gap: var(--space-3);
+    }
+    .qb-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 44px;
+      align-items: center; gap: var(--space-3);
+      font-size: var(--fs-sm);
+    }
+    @media (max-width: 480px) {
+      .qb-row { grid-template-columns: 110px 1fr 40px; gap: var(--space-2); }
+    }
+    .qb-label {
+      font-weight: 600; color: var(--text-secondary);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .qb-track {
+      height: 8px; background: var(--surface);
+      border-radius: 999px; overflow: hidden;
+    }
+    .qb-fill {
+      height: 100%; width: 0; border-radius: 999px;
+      transition: width 1.1s cubic-bezier(.22, 1, .36, 1);
+    }
+    .qb-fill.high   { background: linear-gradient(90deg, #34d399, #059669); }
+    .qb-fill.medium { background: linear-gradient(90deg, #fbbf24, #d97706); }
+    .qb-fill.low    { background: linear-gradient(90deg, #f87171, #dc2626); }
+    .qb-value {
+      text-align: right; font-weight: 800;
+      font-variant-numeric: tabular-nums; color: var(--text);
+    }
+
+    /* Commit panel */
+    .commit-panel {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      border-radius: var(--radius-lg);
+      padding: clamp(20px, 4vw, 28px);
+      color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--space-4); flex-wrap: wrap;
+      box-shadow: 0 8px 28px rgba(37, 99, 235, 0.32);
+      margin-bottom: var(--space-4);
+      transition: all .4s ease;
+      animation: fadeIn .5s ease backwards .2s;
+    }
+    .commit-panel.committed {
+      background: linear-gradient(135deg, var(--after) 0%, #047857 100%);
+      box-shadow: 0 8px 28px rgba(5, 150, 105, 0.32);
+    }
+    .commit-copy h3 {
+      font-size: var(--fs-xl); font-weight: 800;
+      letter-spacing: -0.02em; margin-bottom: 4px;
+    }
+    .commit-copy p {
+      font-size: var(--fs-sm); opacity: 0.9;
+      line-height: 1.5; max-width: 400px;
+    }
+    .btn-commit {
+      background: #fff; color: var(--accent);
+      border: none; border-radius: var(--radius);
+      padding: 14px 26px;
+      font-size: var(--fs-base); font-weight: 800;
+      cursor: pointer; transition: all .2s;
+      white-space: nowrap; min-height: 52px;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .btn-commit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    .btn-commit:active:not(:disabled) { transform: translateY(0); }
+    .commit-panel.committed .btn-commit {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      cursor: default;
+      box-shadow: none;
+    }
+    .commit-panel.committed .btn-commit:hover { transform: none; }
+
+    /* Action bar */
+    .action-bar {
+      display: flex; gap: var(--space-2); flex-wrap: wrap;
+      margin-bottom: var(--space-4);
+    }
+    .action-bar button {
+      flex: 1 1 auto;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-size: var(--fs-sm); font-weight: 600;
+      cursor: pointer; transition: all .2s;
+      min-height: 44px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .action-bar button:hover {
+      border-color: var(--accent); color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* =====================================================================
+       HISTORY
+       ===================================================================== */
+    .history {
+      margin-top: var(--space-8);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5) var(--space-6);
+      box-shadow: var(--shadow-xs);
+    }
+    @media (max-width: 480px) { .history { padding: var(--space-4); } }
+    .history h3 {
+      font-size: var(--fs-xs); text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--muted);
+      font-weight: 700; margin-bottom: var(--space-4);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .history h3 .link-btn {
+      background: none; border: none; color: var(--muted);
+      font-size: var(--fs-2xs); font-weight: 600; cursor: pointer;
+      padding: 4px 8px; border-radius: 6px; transition: all .2s;
+      text-decoration: underline; text-underline-offset: 2px;
+    }
+    .history h3 .link-btn:hover { color: var(--danger); }
+    .history-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: var(--space-3);
+    }
+    @media (max-width: 560px) { .history-list { grid-template-columns: 1fr; } }
+    .history-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      cursor: pointer; transition: all .25s;
+      position: relative;
+    }
+    .history-item:hover {
+      border-color: var(--after);
+      background: var(--card);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .hi-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: var(--space-2); margin-bottom: var(--space-2);
+    }
+    .hi-goal {
+      font-size: var(--fs-sm); font-weight: 700;
+      line-height: 1.4; color: var(--text);
+      word-break: break-word; flex: 1;
+    }
+    .hi-badge {
+      font-size: var(--fs-2xs); text-transform: uppercase;
+      letter-spacing: 0.05em; font-weight: 800;
+      padding: 3px 8px; border-radius: 6px;
+      background: var(--after-soft); color: var(--after);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .hi-meta {
+      display: flex; gap: var(--space-2); flex-wrap: wrap;
+      font-size: var(--fs-2xs); color: var(--muted);
+    }
+    .hi-meta span {
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+
+    /* =====================================================================
+       TOAST
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      bottom: max(20px, calc(16px + env(safe-area-inset-bottom)));
+      left: 50%; transform: translate(-50%, 90px);
+      background: #0f172a; color: #fff;
+      padding: 13px 24px; border-radius: var(--radius);
+      font-size: var(--fs-sm); font-weight: 600;
+      opacity: 0;
+      transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .35s;
+      pointer-events: none; z-index: 200;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      max-width: calc(100vw - 32px); text-align: center; line-height: 1.4;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    footer {
+      margin-top: var(--space-8); text-align: center;
+      font-size: var(--fs-xs); color: var(--muted-2);
+      line-height: 1.65; max-width: 520px; font-weight: 500;
+    }
+
+    /* =====================================================================
+       ANIMATIONS
+       ===================================================================== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero h1 { letter-spacing: -0.04em; }
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <div class="app">
+    <div class="topbar">
+      <button class="icon-btn" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+    </div>
+
+    <header class="hero">
+      <div class="hero-badge">
+        <span class="hero-dot"></span>
+        Goal Realizer · Wishes → Achievable goals
+      </div>
+      <h1>Turn vague wishes into <span>real goals</span></h1>
+      <p>Type any goal — even a fuzzy one. In seconds you get a concrete, measurable, achievable version with a deadline, first action, and a yes/no test for success.</p>
+    </header>
+
+    <div class="input-card">
+      <label class="input-label" for="goalInput">What do you want to achieve?</label>
+      <div class="input-row">
+        <input
+          type="text"
+          id="goalInput"
+          placeholder="e.g. Get fit, Learn Spanish, Save money, Be more productive…"
+          autocomplete="off"
+          maxlength="300"
+        />
+        <button class="primary" id="analyzeBtn">
+          <span id="btnIcon">✨</span>
+          <span id="btnText">Make it real</span>
+        </button>
+      </div>
+
+      <div class="chips" id="sampleChips">
+        <button class="chip" data-sample="Get fit">💪 Get fit</button>
+        <button class="chip" data-sample="Learn a language">🗣️ Learn a language</button>
+        <button class="chip" data-sample="Save money">💰 Save money</button>
+        <button class="chip" data-sample="Read more books">📚 Read more books</button>
+        <button class="chip" data-sample="Start a business">🚀 Start a business</button>
+        <button class="chip" data-sample="Be more productive">⚡ Be more productive</button>
+      </div>
+
+      <div class="status" id="status"></div>
+
+      <details class="settings">
+        <summary>⚙️ API key settings</summary>
+        <div class="settings-body">
+          <input type="password" id="keyInput" placeholder="Paste your own Gemini API key…" autocomplete="off" />
+          <button id="saveKey">Save</button>
+          <button id="resetKey">Use default</button>
+          <span class="settings-hint">Stored only in your browser's localStorage. Never sent anywhere else.</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="results" id="results">
+      <div class="empty-state" id="emptyState">
+        <div class="icon">🎯</div>
+        <p>Type a wish above — even "get fit" or "save money" — and see it become a real, achievable goal.</p>
+      </div>
+
+      <div id="loadingState" hidden>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+
+      <div id="resultView" hidden>
+        <!-- Transformation -->
+        <div class="transformation">
+          <div class="tc-side before">
+            <div class="tc-label">💭 You said</div>
+            <div class="tc-text" id="beforeText">—</div>
+          </div>
+          <div class="tc-arrow" aria-hidden="true">→</div>
+          <div class="tc-side after">
+            <div class="tc-label">✓ Real goal</div>
+            <div class="tc-text" id="afterText">—</div>
+          </div>
+        </div>
+
+        <!-- Goal hero -->
+        <div class="goal-hero">
+          <div class="gh-label">Your real goal</div>
+          <h2 class="gh-statement" id="realGoalStatement">—</h2>
+          <p class="gh-note" id="whyVague"></p>
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-icon">📊</div>
+              <div class="metric-label">Measurable target</div>
+              <div class="metric-value" id="metricTarget">—</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">📅</div>
+              <div class="metric-label">Deadline</div>
+              <div class="metric-value" id="metricDeadline">—</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">⭐</div>
+              <div class="metric-label">Quality score</div>
+              <div class="metric-value" id="metricScore">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- First action -->
+        <div class="section">
+          <div class="section-title">🚀 Your first 15 minutes</div>
+          <div class="first-action">
+            <div class="fa-icon">⚡</div>
+            <div class="fa-body">
+              <div class="fa-time">Do this today</div>
+              <div class="fa-text" id="firstAction">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Done test -->
+        <div class="section">
+          <div class="section-title">✅ How you'll know you won</div>
+          <div class="done-test">
+            <div class="dt-icon">✓</div>
+            <div class="dt-text" id="doneTest">—</div>
+          </div>
+        </div>
+
+        <!-- Achievability -->
+        <div class="section">
+          <div class="section-title">💪 Why this is achievable</div>
+          <div class="achievability-list" id="achievabilityList"></div>
+        </div>
+
+        <!-- Risk -->
+        <div class="section">
+          <div class="section-title">⚠️ What could stop you</div>
+          <div class="risk-card">
+            <div class="rk-head">
+              <div class="rk-icon">!</div>
+              <div style="flex:1; min-width:0">
+                <div class="rk-title">Biggest risk</div>
+                <div class="rk-text" id="riskText">—</div>
+              </div>
+            </div>
+            <div class="rk-mitigation">
+              <strong>Mitigation</strong><span id="riskMitigation">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quality breakdown -->
+        <div class="section">
+          <div class="section-title">📊 Goal quality breakdown</div>
+          <div class="panel-card">
+            <div class="quality-bars" id="qualityBars"></div>
+          </div>
+        </div>
+
+        <!-- Commit -->
+        <div class="commit-panel" id="commitPanel">
+          <div class="commit-copy">
+            <h3 id="commitTitle">Commit to this goal?</h3>
+            <p id="commitSubtitle">Committing saves it here and marks it as your active target.</p>
+          </div>
+          <button class="btn-commit" id="commitBtn">I commit →</button>
+        </div>
+
+        <!-- Action bar -->
+        <div class="action-bar">
+          <button id="copyBtn">📋 Copy</button>
+          <button id="exportBtn">⬇ Export JSON</button>
+          <button id="resetBtn">🔄 Try another</button>
+        </div>
+      </div>
+
+      <div id="errorState" hidden></div>
+    </div>
+
+    <section class="history" id="historySection" hidden>
+      <h3>
+        <span>Your committed goals</span>
+        <button class="link-btn" id="clearHistory">Clear all</button>
+      </h3>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <footer>
+      Powered by Gemini API · Turns wishes into concrete, measurable, achievable goals.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIG
+    // =========================================================================
+    const DEFAULT_API_KEY = 'AQ.Ab8RN6KF2RoFMtKrTZDwFq4fay9C2Z_Y5bO5JccN4-4XOcw5fA';
+    const MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+    const KEY_STORE   = 'gr_api_key';
+    const THEME_STORE = 'gr_theme';
+    const COMMITTED_KEY = 'gr_committed';
+    const CURRENT_KEY = 'gr_current';
+
+    const RESPONSE_SCHEMA = {
+      type: 'object',
+      properties: {
+        category: { type: 'string' },
+        realGoal: { type: 'string' },
+        whyItWasVague: { type: 'string' },
+        measurableTarget: { type: 'string' },
+        deadline: { type: 'string' },
+        doneTest: { type: 'string' },
+        firstAction: { type: 'string' },
+        achievabilityReasons: { type: 'array', items: { type: 'string' } },
+        biggestRisk: {
+          type: 'object',
+          properties: {
+            risk: { type: 'string' },
+            mitigation: { type: 'string' }
+          },
+          required: ['risk', 'mitigation']
+        },
+        qualityScore: {
+          type: 'object',
+          properties: {
+            clarity: { type: 'number' },
+            measurability: { type: 'number' },
+            achievability: { type: 'number' },
+            deadline: { type: 'number' }
+          },
+          required: ['clarity', 'measurability', 'achievability', 'deadline']
+        }
+      },
+      required: ['category', 'realGoal', 'whyItWasVague', 'measurableTarget', 'deadline', 'doneTest', 'firstAction', 'achievabilityReasons', 'biggestRisk', 'qualityScore']
+    };
+
+    // =========================================================================
+    // DOM
+    // =========================================================================
+    const $ = id => document.getElementById(id);
+    const goalInput      = $('goalInput');
+    const analyzeBtn     = $('analyzeBtn');
+    const btnText        = $('btnText');
+    const btnIcon        = $('btnIcon');
+    const statusEl       = $('status');
+    const emptyState     = $('emptyState');
+    const loadingState   = $('loadingState');
+    const resultView     = $('resultView');
+    const errorState     = $('errorState');
+    const beforeText     = $('beforeText');
+    const afterText      = $('afterText');
+    const realGoalStatement = $('realGoalStatement');
+    const whyVague       = $('whyVague');
+    const metricTarget   = $('metricTarget');
+    const metricDeadline = $('metricDeadline');
+    const metricScore    = $('metricScore');
+    const firstAction    = $('firstAction');
+    const doneTest       = $('doneTest');
+    const achievabilityList = $('achievabilityList');
+    const riskText       = $('riskText');
+    const riskMitigation = $('riskMitigation');
+    const qualityBars    = $('qualityBars');
+    const commitPanel    = $('commitPanel');
+    const commitTitle    = $('commitTitle');
+    const commitSubtitle = $('commitSubtitle');
+    const commitBtn      = $('commitBtn');
+    const historySection = $('historySection');
+    const historyList    = $('historyList');
+    const toastEl        = $('toast');
+    const themeToggle    = $('themeToggle');
+    const keyInput       = $('keyInput');
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let currentAnalysis = null;
+    let currentRaw = '';
+    let currentCommittedId = null;
+    let busy = false;
+    let committed = [];   // [{id, raw, analysis, committedAt}]
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+    function overallScore(q) {
+      if (!q) return 0;
+      const v = [q.clarity, q.measurability, q.achievability, q.deadline]
+        .map(Number).filter(n => Number.isFinite(n));
+      return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : 0;
+    }
+    function scoreClass(n) {
+      if (n >= 70) return 'high';
+      if (n >= 40) return 'medium';
+      return 'low';
+    }
+    function scoreVerdict(n) {
+      if (n >= 85) return 'Real and ready — commit today.';
+      if (n >= 70) return 'Solid goal — ready to work on.';
+      if (n >= 50) return 'Getting real — one more tighten and it\'s ready.';
+      return 'Still a wish — rewrite needed.';
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+    }
+    function setStatus(msg, type = '') {
+      statusEl.textContent = msg;
+      statusEl.className = 'status' + (type ? ' ' + type : '');
+    }
+    function setLoading(on) {
+      busy = on;
+      analyzeBtn.disabled = on;
+      goalInput.disabled = on;
+      if (on) {
+        btnIcon.style.display = 'none';
+        btnText.textContent = 'Realizing…';
+        if (!analyzeBtn.querySelector('.spinner')) {
+          const s = document.createElement('span');
+          s.className = 'spinner';
+          analyzeBtn.prepend(s);
+        }
+      } else {
+        const s = analyzeBtn.querySelector('.spinner');
+        if (s) s.remove();
+        btnIcon.style.display = '';
+        btnText.textContent = 'Make it real';
+      }
+    }
+    function showState(state) {
+      emptyState.hidden  = state !== 'empty';
+      loadingState.hidden= state !== 'loading';
+      resultView.hidden  = state !== 'result';
+      errorState.hidden  = state !== 'error';
+    }
+
+    // =========================================================================
+    // STORAGE
+    // =========================================================================
+    function loadCommitted() {
+      try {
+        const raw = localStorage.getItem(COMMITTED_KEY);
+        committed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(committed)) committed = [];
+      } catch (_) { committed = []; }
+    }
+    function saveCommitted() {
+      try { localStorage.setItem(COMMITTED_KEY, JSON.stringify(committed)); } catch (_) {}
+    }
+    function getApiKey() {
+      try { return localStorage.getItem(KEY_STORE) || DEFAULT_API_KEY; }
+      catch (_) { return DEFAULT_API_KEY; }
+    }
+    function persistCurrent() {
+      try {
+        localStorage.setItem(CURRENT_KEY, JSON.stringify({
+          raw: currentRaw,
+          analysis: currentAnalysis,
+          committedId: currentCommittedId
+        }));
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // PROMPT
+    // =========================================================================
+    function buildPrompt(rawGoal) {
+      return `You are a goal-realization coach. A user has a vague or fuzzy goal. Your job is to convert it into a REAL, ACHIEVABLE goal — not by making it sound impressive, but by making it concrete, measurable, and doable starting from where they actually are.
+
+User's input: "${rawGoal}"
+
+Return ONE JSON object with this exact shape:
+{
+  "category": "Health | Career | Learning | Finance | Business | Relationships | Creative | Personal",
+  "realGoal": "A single sentence stating the real goal. Must include: what specifically, a number or concrete metric, and a deadline. Max 25 words.",
+  "whyItWasVague": "1 sentence explaining what was fuzzy about the original input and how the real goal fixes it. (e.g. 'Get fit' has no metric — the real goal adds a distance and a date.)",
+  "measurableTarget": "The specific number/metric that proves success (e.g. 'Run 5 km without stopping', '150 new Spanish words', '$10,000 in savings')",
+  "deadline": "A specific end date or timeframe (e.g. 'By March 31, 2026', 'Within 90 days')",
+  "doneTest": "A yes/no test the user can apply to know if they won (e.g. 'Can you run 5 km without stopping?', 'Can you hold a 10-minute conversation in Spanish?')",
+  "firstAction": "The single smallest next step, doable in 15 minutes TODAY. Specific and physical. (e.g. 'Open the Nike Run Club app and log a 1 km walk', not 'start training')",
+  "achievabilityReasons": ["2-3 short reasons why this goal is realistic given normal constraints. Be honest — if it's a stretch, say why the stretch is doable."],
+  "biggestRisk": {
+    "risk": "The #1 thing most likely to derail this. Specific, not generic. (e.g. 'Week-3 motivation drop when progress feels invisible', not 'lack of discipline')",
+    "mitigation": "A concrete countermeasure the user can build in NOW (e.g. 'Schedule a 15-min Sunday check-in to log progress and celebrate small wins')"
+  },
+  "qualityScore": {
+    "clarity": 0-100,
+    "measurability": 0-100,
+    "achievability": 0-100,
+    "deadline": 0-100
+  }
+}
+
+Rules:
+- The realGoal must be falsifiable — someone should be able to say "yes" or "no" to whether it was achieved.
+- Pick a specific, defensible target based on beginner-appropriate standards. Don't pick a target that's obviously impossible or obviously trivial.
+- The firstAction must be something the user can literally do in 15 minutes today. No vague "start planning" advice.
+- Be honest in achievability. If the target is aggressive, say so in the score.
+- qualityScore components: clarity = is it crystal clear what to do; measurability = is there a number; achievability = is it realistic; deadline = is there a specific end date.
+- Output ONLY the JSON object. No markdown, no code fences, no commentary.`;
+    }
+
+    // =========================================================================
+    // NORMALIZE
+    // =========================================================================
+    function normalize(raw, rawInput) {
+      const a = raw && typeof raw === 'object' ? raw : {};
+      const str = v => v == null ? '' : String(v);
+      const arr = v => Array.isArray(v) ? v : [];
+      const clamp01 = n => Math.max(0, Math.min(100, Math.round(Number(n) || 0)));
+
+      const qs = a.qualityScore || {};
+      return {
+        raw: rawInput,
+        category: str(a.category) || 'Personal',
+        realGoal: str(a.realGoal) || 'Untitled goal',
+        whyItWasVague: str(a.whyItWasVague),
+        measurableTarget: str(a.measurableTarget),
+        deadline: str(a.deadline),
+        doneTest: str(a.doneTest),
+        firstAction: str(a.firstAction),
+        achievabilityReasons: arr(a.achievabilityReasons).map(str).filter(Boolean),
+        biggestRisk: {
+          risk: str(a.biggestRisk?.risk),
+          mitigation: str(a.biggestRisk?.mitigation)
+        },
+        qualityScore: {
+          clarity: clamp01(qs.clarity),
+          measurability: clamp01(qs.measurability),
+          achievability: clamp01(qs.achievability),
+          deadline: clamp01(qs.deadline)
+        }
+      };
+    }
+
+    function parseResponse(text, rawInput) {
+      let s = String(text || '').trim();
+      if (!s) throw new Error('Empty response text');
+      s = s.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+      let parsed;
+      try { parsed = JSON.parse(s); } catch (_) {}
+      if (parsed === undefined) {
+        const start = s.indexOf('{');
+        const end = s.lastIndexOf('}');
+        if (start !== -1 && end > start) {
+          try { parsed = JSON.parse(s.slice(start, end + 1)); } catch (_) {}
+        }
+      }
+      if (parsed === undefined) throw new Error('Could not extract JSON from model output');
+
+      const normalized = normalize(parsed, rawInput);
+      if (!normalized.realGoal || normalized.realGoal === 'Untitled goal') {
+        throw new Error('Model returned no real goal');
+      }
+      return normalized;
+    }
+
+    // =========================================================================
+    // API
+    // =========================================================================
+    async function callOnce(rawGoal, model, useSchema) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+      const genConfig = {
+        temperature: 0.55,
+        maxOutputTokens: 4096,
+        responseMimeType: 'application/json'
+      };
+      if (useSchema) genConfig.responseSchema = RESPONSE_SCHEMA;
+      const body = {
+        contents: [{ role: 'user', parts: [{ text: buildPrompt(rawGoal) }] }],
+        generationConfig: genConfig
+      };
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': getApiKey() },
+        body: JSON.stringify(body)
+      });
+      const rawText = await res.text();
+      if (!res.ok) {
+        let msg = `HTTP ${res.status}`;
+        try {
+          const e = JSON.parse(rawText);
+          if (e?.error?.message) msg += `: ${e.error.message}`;
+        } catch (_) { if (rawText) msg += `: ${rawText.slice(0, 200)}`; }
+        const err = new Error(msg); err.raw = rawText; throw err;
+      }
+      let data;
+      try { data = JSON.parse(rawText); } catch (_) {
+        const err = new Error('API returned non-JSON envelope'); err.raw = rawText; throw err;
+      }
+      const cand = data?.candidates?.[0];
+      const finishReason = cand?.finishReason || 'unknown';
+      const parts = cand?.content?.parts || [];
+      const text = parts.map(p => p.text || '').join('').trim();
+      if (!text) {
+        const block = data?.promptFeedback?.blockReason;
+        const err = new Error(block ? `Prompt blocked: ${block}`
+                                    : `Empty response (finishReason: ${finishReason})`);
+        err.raw = rawText; throw err;
+      }
+      return { text, raw: rawText };
+    }
+
+    let lastDebugRaw = '';
+    async function callGemini(rawGoal) {
+      const attempts = [];
+      let lastRaw = '';
+      for (const model of MODELS) {
+        for (const useSchema of [true, false]) {
+          const label = `${model} / schema:${useSchema}`;
+          try {
+            const { text, raw } = await callOnce(rawGoal, model, useSchema);
+            lastRaw = raw;
+            const analysis = parseResponse(text, rawGoal);
+            console.log(`[OK] ${label}`);
+            return analysis;
+          } catch (e) {
+            lastRaw = e.raw || lastRaw;
+            attempts.push(`${label} → ${e.message}`);
+            console.warn(`[FAIL] ${label} → ${e.message}`);
+          }
+        }
+      }
+      lastDebugRaw = lastRaw;
+      const err = new Error('All Gemini attempts failed.');
+      err.details = attempts;
+      throw err;
+    }
+
+    // =========================================================================
+    // RENDER RESULT
+    // =========================================================================
+    function renderResult() {
+      const a = currentAnalysis;
+      if (!a) return;
+
+      // Transformation
+      beforeText.textContent = currentRaw || a.raw || '—';
+      afterText.textContent = a.realGoal;
+
+      // Goal hero
+      realGoalStatement.textContent = a.realGoal;
+      whyVague.textContent = a.whyItWasVague || '';
+
+      // Metrics
+      metricTarget.textContent = a.measurableTarget || '—';
+      metricDeadline.textContent = a.deadline || '—';
+
+      const score = overallScore(a.qualityScore);
+      metricScore.innerHTML = `<span class="score-num">${score}</span><span class="score-label">/100</span>`;
+
+      // First action
+      firstAction.textContent = a.firstAction || '—';
+
+      // Done test
+      doneTest.textContent = a.doneTest || '—';
+
+      // Achievability
+      if (a.achievabilityReasons.length) {
+        achievabilityList.innerHTML = a.achievabilityReasons.map((r, i) => `
+          <div class="ach-item">
+            <div class="ach-num">${i + 1}</div>
+            <div class="ach-text">${escapeHtml(r)}</div>
+          </div>`).join('');
+      } else {
+        achievabilityList.innerHTML = `<div class="ach-item"><div class="ach-num">✓</div><div class="ach-text">The target is grounded in the concrete number and deadline above.</div></div>`;
+      }
+
+      // Risk
+      riskText.textContent = a.biggestRisk.risk || '—';
+      riskMitigation.textContent = ' ' + (a.biggestRisk.mitigation || '—');
+
+      // Quality bars
+      const bars = [
+        ['Clarity', a.qualityScore.clarity],
+        ['Measurability', a.qualityScore.measurability],
+        ['Achievability', a.qualityScore.achievability],
+        ['Deadline', a.qualityScore.deadline]
+      ];
+      qualityBars.innerHTML = bars.map(([label, v]) => {
+        const val = Math.max(0, Math.min(100, Math.round(v)));
+        return `
+          <div class="qb-row">
+            <span class="qb-label">${escapeHtml(label)}</span>
+            <div class="qb-track"><div class="qb-fill ${scoreClass(val)}" data-w="${val}"></div></div>
+            <span class="qb-value">${val}</span>
+          </div>`;
+      }).join('');
+
+      // Commit panel state
+      const isCommitted = currentCommittedId && committed.some(c => c.id === currentCommittedId);
+      if (isCommitted) {
+        commitPanel.classList.add('committed');
+        commitTitle.textContent = '✓ Committed';
+        commitSubtitle.textContent = 'This goal is saved. Come back any time to review it.';
+        commitBtn.textContent = '✓ Committed';
+        commitBtn.disabled = true;
+      } else {
+        commitPanel.classList.remove('committed');
+        commitTitle.textContent = 'Commit to this goal?';
+        commitSubtitle.textContent = 'Committing saves it here and marks it as your active target.';
+        commitBtn.textContent = 'I commit →';
+        commitBtn.disabled = false;
+      }
+
+      showState('result');
+
+      // Animate bars
+      requestAnimationFrame(() => {
+        qualityBars.querySelectorAll('.qb-fill').forEach(el => {
+          el.style.width = el.dataset.w + '%';
+        });
+      });
+    }
+
+    // =========================================================================
+    // COMMIT
+    // =========================================================================
+    function handleCommit() {
+      if (!currentAnalysis || currentCommittedId) return;
+
+      const id = uid();
+      committed.unshift({
+        id,
+        raw: currentRaw,
+        analysis: currentAnalysis,
+        committedAt: Date.now()
+      });
+      saveCommitted();
+      currentCommittedId = id;
+      persistCurrent();
+
+      // Update UI in place
+      commitPanel.classList.add('committed');
+      commitTitle.textContent = '✓ Committed';
+      commitSubtitle.textContent = 'This goal is saved. Come back any time to review it.';
+      commitBtn.textContent = '✓ Committed';
+      commitBtn.disabled = true;
+
+      renderHistory();
+      toast('🎯 Goal committed — you got this');
+    }
+
+    // =========================================================================
+    // HISTORY
+    // =========================================================================
+    function renderHistory() {
+      historySection.hidden = committed.length === 0;
+      if (!committed.length) { historyList.innerHTML = ''; return; }
+
+      historyList.innerHTML = committed.slice(0, 12).map(c => {
+        const score = overallScore(c.analysis?.qualityScore);
+        return `
+          <div class="history-item" data-id="${escapeHtml(c.id)}">
+            <div class="hi-top">
+              <div class="hi-goal">${escapeHtml(c.analysis?.realGoal || c.raw || 'Untitled')}</div>
+              <span class="hi-badge">${score}/100</span>
+            </div>
+            <div class="hi-meta">
+              ${c.analysis?.deadline ? `<span>📅 ${escapeHtml(c.analysis.deadline)}</span>` : ''}
+              ${c.analysis?.category ? `<span>· ${escapeHtml(c.analysis.category)}</span>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    historyList.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-id]');
+      if (!item) return;
+      const id = item.dataset.id;
+      const c = committed.find(x => x.id === id);
+      if (!c) return;
+      currentAnalysis = c.analysis;
+      currentRaw = c.raw;
+      currentCommittedId = c.id;
+      goalInput.value = currentRaw;
+      persistCurrent();
+      renderResult();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    $('clearHistory').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!confirm('Clear all committed goals? This cannot be undone.')) return;
+      committed = [];
+      saveCommitted();
+      currentCommittedId = null;
+      persistCurrent();
+      renderHistory();
+      renderResult();
+      toast('History cleared');
+    });
+
+    // =========================================================================
+    // COPY / EXPORT
+    // =========================================================================
+    function buildSummary() {
+      const a = currentAnalysis;
+      if (!a) return '';
+      const score = overallScore(a.qualityScore);
+      return [
+        `REAL GOAL: ${a.realGoal}`,
+        `Category: ${a.category}`,
+        `Quality score: ${score}/100`,
+        ``,
+        `You said: "${currentRaw}"`,
+        a.whyItWasVague,
+        ``,
+        `Measurable target: ${a.measurableTarget}`,
+        `Deadline: ${a.deadline}`,
+        ``,
+        `Done test: ${a.doneTest}`,
+        ``,
+        `First 15 minutes: ${a.firstAction}`,
+        ``,
+        `Why it's achievable:`,
+        ...a.achievabilityReasons.map(r => `  • ${r}`),
+        ``,
+        `Biggest risk: ${a.biggestRisk.risk}`,
+        `Mitigation: ${a.biggestRisk.mitigation}`,
+        ``,
+        `Quality breakdown:`,
+        `  Clarity: ${a.qualityScore.clarity}`,
+        `  Measurability: ${a.qualityScore.measurability}`,
+        `  Achievability: ${a.qualityScore.achievability}`,
+        `  Deadline: ${a.qualityScore.deadline}`
+      ].join('\n');
+    }
+
+    async function copySummary() {
+      if (!currentAnalysis) return;
+      const text = buildSummary();
+      try {
+        await navigator.clipboard.writeText(text);
+        toast('Copied to clipboard');
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast('Copied'); }
+        catch (e) { toast('Copy failed'); }
+        ta.remove();
+      }
+    }
+
+    function exportJson() {
+      if (!currentAnalysis) return;
+      const data = { raw: currentRaw, analysis: currentAnalysis, exportedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (currentAnalysis.realGoal || 'goal').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      toast('Downloaded');
+    }
+
+    // =========================================================================
+    // MAIN FLOW
+    // =========================================================================
+    async function handleAnalyze() {
+      if (busy) return;
+      const raw = goalInput.value.trim();
+      if (!raw) {
+        setStatus('Describe a goal first.', 'error');
+        goalInput.focus();
+        return;
+      }
+
+      setLoading(true);
+      setStatus('Turning your wish into a real goal…', 'loading');
+      showState('loading');
+
+      try {
+        const analysis = await callGemini(raw);
+        currentAnalysis = analysis;
+        currentRaw = raw;
+
+        // Check if this exact raw already exists in committed
+        const existing = committed.find(c => (c.raw || '').trim().toLowerCase() === raw.toLowerCase());
+        currentCommittedId = existing ? existing.id : null;
+
+        persistCurrent();
+        renderResult();
+        renderHistory();
+
+        const score = overallScore(analysis.qualityScore);
+        setStatus(`✓ Real goal ready — quality ${score}/100`, 'success');
+      } catch (err) {
+        console.error('Gemini failed:', err);
+        currentAnalysis = null;
+        renderError(err.message || 'Something went wrong.', err.details || [], lastDebugRaw);
+        setStatus('Request failed — see details below.', 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function renderError(message, details, raw) {
+      showState('error');
+      const panel = document.createElement('div');
+      panel.className = 'error-panel';
+      const detailsHtml = details && details.length
+        ? `<details><summary>Attempt log (${details.length} tries)</summary><pre>${escapeHtml(details.join('\n'))}</pre></details>`
+        : '';
+      const rawHtml = raw
+        ? `<details><summary>Show raw API response</summary><pre>${escapeHtml(raw.slice(0, 5000))}</pre></details>`
+        : '';
+      panel.innerHTML = `
+        <h4>⚠️ Couldn't get a valid response</h4>
+        <p>${escapeHtml(message)}</p>
+        ${detailsHtml}
+        ${rawHtml}`;
+      errorState.innerHTML = '';
+      errorState.appendChild(panel);
+    }
+
+    function restoreCurrent() {
+      try {
+        const raw = localStorage.getItem(CURRENT_KEY);
+        if (!raw) return false;
+        const p = JSON.parse(raw);
+        if (!p || !p.analysis) return false;
+        currentAnalysis = p.analysis;
+        currentRaw = p.raw || '';
+        currentCommittedId = p.committedId || null;
+        goalInput.value = currentRaw;
+        renderResult();
+        return true;
+      } catch (_) { return false; }
+    }
+
+    // =========================================================================
+    // THEME
+    // =========================================================================
+    function applyTheme(theme) {
+      document.body.dataset.theme = theme;
+      themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+      themeToggle.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      try { localStorage.setItem(THEME_STORE, theme); } catch (_) {}
+    }
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_STORE); } catch (_) {}
+      if (saved) return applyTheme(saved);
+      const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(dark ? 'dark' : 'light');
+    }
+
+    // =========================================================================
+    // EVENTS
+    // =========================================================================
+    analyzeBtn.addEventListener('click', handleAnalyze);
+    goalInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); handleAnalyze(); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        const active = document.activeElement;
+        if (active && active.matches('textarea, input, select')) return;
+        e.preventDefault();
+        handleAnalyze();
+      }
+    });
+    themeToggle.addEventListener('click', () => {
+      applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+    commitBtn.addEventListener('click', handleCommit);
+    $('copyBtn').addEventListener('click', copySummary);
+    $('exportBtn').addEventListener('click', exportJson);
+    $('resetBtn').addEventListener('click', () => {
+      currentAnalysis = null;
+      currentRaw = '';
+      currentCommittedId = null;
+      goalInput.value = '';
+      try { localStorage.removeItem(CURRENT_KEY); } catch (_) {}
+      showState('empty');
+      setStatus('');
+      goalInput.focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    $('sampleChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-sample]');
+      if (!chip || busy) return;
+      goalInput.value = chip.dataset.sample;
+      handleAnalyze();
+    });
+
+    $('saveKey').addEventListener('click', () => {
+      const v = keyInput.value.trim();
+      if (!v) { toast('Enter a key first'); return; }
+      try { localStorage.setItem(KEY_STORE, v); } catch (_) {}
+      keyInput.value = '';
+      toast('API key saved');
+    });
+    $('resetKey').addEventListener('click', () => {
+      try { localStorage.removeItem(KEY_STORE); } catch (_) {}
+      keyInput.value = '';
+      toast('Reverted to default key');
+    });
+
+    // =========================================================================
+    // BOOT
+    // =========================================================================
+    initTheme();
+    loadCommitted();
+    renderHistory();
+
+    if (!restoreCurrent()) showState('empty');
+    window.addEventListener('load', () => {
+      if (!currentAnalysis) goalInput.focus();
+    });
+  </script>
+</body>
+</html>
